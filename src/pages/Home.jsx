@@ -63,23 +63,24 @@ function ShrinesTrack() {
         </Reveal>
       </div>
 
-      {/* Mobile: simple 2-col grid */}
-      <div className="md:hidden px-5 pb-14 grid grid-cols-2 gap-4">
+      {/* Mobile: simple 1-col grid */}
+      <div className="md:hidden px-5 pb-14 grid grid-cols-1 gap-6">
         {TEMPLES.map((t, i) => (
           <Link key={t.id} to={`/temple/${t.id}`} className="block">
             <motion.div
-              className="relative rounded-2xl overflow-hidden shadow-md"
-              style={{ height: "220px" }}
+              className="relative rounded-2xl overflow-hidden shadow-lg border border-stone-800"
+              style={{ height: "300px" }}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.08, duration: 0.7 }}
             >
               <img src={t.img} alt={t.name} className="w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/20 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-3">
-                <p className="text-[9px] uppercase tracking-widest text-amber-400 mb-0.5">{t.deity}</p>
-                <h3 className="font-['Philosopher'] font-bold text-white text-sm leading-tight">{t.name}</h3>
+              <div className="absolute inset-0 bg-gradient-to-t from-stone-950/95 via-stone-950/40 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-5">
+                <p className="text-[10px] uppercase tracking-widest text-amber-500 mb-1 font-semibold">{t.deity}</p>
+                <h3 className="font-['Philosopher'] font-bold text-stone-100 text-xl leading-tight mb-2">{t.name}</h3>
+                <p className="text-stone-300 text-xs line-clamp-2 leading-relaxed">{t.desc}</p>
               </div>
             </motion.div>
           </Link>

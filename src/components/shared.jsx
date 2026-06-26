@@ -6,6 +6,7 @@ import {
   useTransform,
   useInView,
   animate,
+  useScroll,
 } from "framer-motion";
 
 /* ─────────────────────────────────────────
